@@ -81,6 +81,17 @@
     nav span { color: #eee; }
     nav a, .email { text-shadow: none; }
     .email { margin-top: clamp(12px, 2vh, 24px); }
+    @media (min-width: 721px) {
+      .video-background video {
+        left: 33.333333%;
+        max-width: 33.333333vw;
+        object-fit: contain;
+      }
+      main {
+        width: 33.333333%;
+        margin-left: 50%;
+      }
+    }
     @media (max-width: 720px) {
       .video-background video {
         width: 100%;
