@@ -119,8 +119,60 @@
       }
       .email::after { content: none; }
     }
+    /* Homepage portfolio index: two aligned columns, matching the supplied reference. */
+    #selected-work {
+      width: min(640px, calc(100% - 24px));
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 400;
+      font-size: clamp(10px, .85vw, 15px);
+      line-height: 1.2;
+    }
+    #selected-work nav {
+      gap: clamp(12px, 1.8vh, 26px);
+    }
+    #selected-work nav a {
+      grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+      column-gap: clamp(12px, 1.65vw, 32px);
+      align-items: start;
+      align-content: start;
+      min-height: 32px;
+      text-align: left;
+    }
+    #selected-work nav strong,
+    #selected-work nav .about strong {
+      font-family: inherit;
+      font-size: 1.08em;
+      font-weight: 400;
+      line-height: 1.2;
+      text-align: right;
+      overflow-wrap: normal;
+      min-width: 0;
+    }
+    #selected-work nav span {
+      font-size: 1em;
+      line-height: 1.2;
+      font-weight: 400;
+      color: inherit;
+      text-align: left;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+    #selected-work .email {
+      font-family: inherit;
+      font-weight: 400;
+    }
+    @media (max-width: 720px) {
+      #selected-work {
+        width: min(480px, calc(100% - 24px));
+        font-size: clamp(9px, 2.7vw, 13px);
+      }
+      #selected-work nav { gap: 14px; }
+      #selected-work nav a { column-gap: 14px; min-height: 32px; }
+      #selected-work nav strong, #selected-work nav .about strong { font-size: 1.05em; }
+    }
   </style>
   <link rel="stylesheet" href="./type.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap">
 </head>
 <body>
   <div class="video-background" aria-hidden="true">
@@ -136,16 +188,16 @@
       <nav aria-label="Portfolio">
         <a class="about" href="./about/"><strong>ABOUT ISAAC</strong></a>
         <a href="./films/">
-          <strong>FILMS</strong>
-          <span>Trailers and film editing</span>
+          <strong>FILM/TV</strong>
+          <span>Editing for<br>Narrative / commercial projects</span>
         </a>
         <a href="./photography/">
           <strong>PHOTOGRAPHY</strong>
-          <span>Browse the photography portfolio</span>
+          <span>Studio + creative portraits<br>Events, brands, artists</span>
         </a>
         <a href="./social-media-content/">
           <strong>SOCIAL MEDIA CONTENT</strong>
-          <span>Social media projects and short-form video</span>
+          <span>Instagram, Tik Tok, Facebook &amp;<br>All other short-form content</span>
         </a>
         <a href="./soundtrack/">
           <strong>SOUNDTRACK</strong>
