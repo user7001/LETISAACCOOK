@@ -36,92 +36,75 @@
     }
     body {
       min-height: 100vh;
+      min-height: 100dvh;
       position: relative;
       isolation: isolate;
     }
-    body::before {
-      content: "";
+    .video-background {
       position: fixed;
       inset: 0;
       z-index: -1;
+      overflow: hidden;
       pointer-events: none;
-      background: linear-gradient(rgba(0,0,0,.38), rgba(0,0,0,.55)),
-        url("./IMG_1764142433773.jpeg") center 28% / cover no-repeat;
+      background: #000;
     }
+    .video-background video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      height: 100%;
+      width: auto;
+      max-width: none;
+      transform: translate(-50%, -50%);
+      display: block;
+    }
+    main {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px 0;
+    }
+    .hero { padding: 0 0 clamp(12px, 3vh, 32px); }
     .hero h1 { mix-blend-mode: screen; }
-    nav a, .email { text-shadow: 0 1px 4px rgba(0,0,0,.9); }
-    nav span { color: #eee; }
-    .mobile-portrait { display: none; }
-    .home-content { display: contents; }
-    /* Both viewport sizes share the split portrait and menu layout. */
-    @media (min-width: 0px) {
-      body::before {
-        right: auto;
-        width: 50%;
-        background: #000 url("./IMG_1764142433773.jpeg") 90% center / contain no-repeat;
-      }
-      main {
-        width: 50%;
-        margin-left: 50%;
-        min-height: 100vh;
-        min-height: 100dvh;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        padding: 24px 0;
-      }
-      .hero { padding: 0 0 clamp(12px, 3vh, 32px); }
-      h1 { width: min(75%, 342px); }
-      #selected-work {
-        --work-scale: .62;
-        width: min(440px, calc(100% - 40px));
-        padding-bottom: 0;
-      }
-      nav { gap: clamp(2px, 1vh, 10px); }
-      nav a { gap: 3px; min-height: 44px; }
-      nav strong { font-size: clamp(13px, 1.35vw, 17px); }
-      nav .about strong { font-size: clamp(13px, 1.35vw, 17px); }
-      .email { margin-top: clamp(12px, 2vh, 24px); }
+    h1 { width: min(75%, 342px); }
+    #selected-work {
+      --work-scale: .62;
+      width: min(440px, calc(100% - 40px));
+      padding-bottom: 0;
     }
+    nav { gap: clamp(2px, 1vh, 10px); }
+    nav a { gap: 3px; min-height: 44px; }
+    nav strong, nav .about strong { font-size: clamp(13px, 1.35vw, 17px); }
+    nav span { color: #eee; }
+    nav a, .email { text-shadow: none; }
+    .email { margin-top: clamp(12px, 2vh, 24px); }
     @media (max-width: 720px) {
-      body::before { display: none; }
-      main {
+      .video-background video {
         width: 100%;
-        margin-left: 0;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        align-content: center;
-        justify-content: stretch;
-        padding: 16px 0;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
       }
-      .mobile-portrait {
-        display: block;
-        align-self: stretch;
-        background: #000 url("./IMG_1764142433773.jpeg") 52% center / cover no-repeat;
-      }
-      .home-content {
-        display: block;
-        min-width: 0;
-      }
+      main { padding: 16px 0; }
       .hero { padding-bottom: 12px; }
-      .hero .wrap { width: calc(100% - 16px); }
-      h1 { width: 100%; }
+      .hero .wrap { width: calc(100% - 32px); }
+      h1 { width: min(76%, 272px); }
       #selected-work {
-        width: calc(100% - 16px);
-        font-size: clamp(8px, 2.3vw, 11px);
+        width: min(380px, calc(100% - 32px));
+        font-size: clamp(10px, 2.6vw, 12px);
       }
       nav { gap: 3px; }
       nav a { gap: 2px; min-height: 44px; }
-      nav strong, nav .about strong {
-        font-size: clamp(10px, 2.7vw, 14px);
-        overflow-wrap: anywhere;
-      }
+      nav strong, nav .about strong { font-size: clamp(13px, 3.4vw, 16px); }
       .email {
         min-height: 44px;
         max-width: 100%;
         margin-top: 12px;
         padding: 6px;
-        font-size: clamp(8px, 2.2vw, 10px);
+        font-size: clamp(9px, 2.5vw, 11px);
       }
       .email::after { content: none; }
     }
@@ -129,9 +112,10 @@
   <link rel="stylesheet" href="./type.css">
 </head>
 <body>
+  <div class="video-background" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto" disablepictureinpicture tabindex="-1" src="./LETISAACCOOKWEBSITEBGV1.mp4"></video>
+  </div>
   <main>
-    <div class="mobile-portrait" role="img" aria-label="Black-and-white photograph of Isaac Lee smiling"></div>
-    <div class="home-content">
     <header class="hero">
       <div class="wrap">
         <h1><img src="./let-isaac-cook-title.jpg" alt="LET ISAAC COOK" width="1352" height="579"></h1>
@@ -179,7 +163,6 @@
       </nav>
       <a class="email" href="mailto:itsisaaclee@gmail.com">EMAIL ISAAC AND GET THINGS DONE RIGHT NOW TODAY</a>
     </section>
-    </div>
   </main>
 </body>
 </html>
