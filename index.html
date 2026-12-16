@@ -51,7 +51,8 @@
     .hero h1 { mix-blend-mode: screen; }
     nav a, .email { text-shadow: 0 1px 4px rgba(0,0,0,.9); }
     nav span { color: #eee; }
-    @media (width > 720px) {
+    /* Both viewport sizes share the split portrait and menu layout. */
+    @media (min-width: 0px) {
       body::before {
         right: auto;
         width: 50%;
@@ -79,6 +80,30 @@
       nav strong { font-size: clamp(13px, 1.35vw, 17px); }
       nav .about strong { font-size: clamp(13px, 1.35vw, 17px); }
       .email { margin-top: clamp(12px, 2vh, 24px); }
+    }
+    @media (max-width: 720px) {
+      main { padding: 16px 0; }
+      .hero { padding-bottom: 12px; }
+      .hero .wrap { width: calc(100% - 16px); }
+      h1 { width: 100%; }
+      #selected-work {
+        width: calc(100% - 16px);
+        font-size: clamp(8px, 2.3vw, 11px);
+      }
+      nav { gap: 3px; }
+      nav a { gap: 2px; min-height: 44px; }
+      nav strong, nav .about strong {
+        font-size: clamp(10px, 2.7vw, 14px);
+        overflow-wrap: anywhere;
+      }
+      .email {
+        min-height: 44px;
+        max-width: 100%;
+        margin-top: 12px;
+        padding: 6px;
+        font-size: clamp(8px, 2.2vw, 10px);
+      }
+      .email::after { content: none; }
     }
   </style>
   <link rel="stylesheet" href="./type.css">
