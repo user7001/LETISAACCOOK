@@ -38,6 +38,23 @@
       .email::before { content: ""; position: absolute; inset: 0; width: 200%; height: 200%; border: 1px solid #999; box-sizing: border-box; transform: scale(.5); transform-origin: top left; }
       .email::after { content: ""; position: absolute; inset: -12px 0; }
     }
+    body {
+      min-height: 100vh;
+      position: relative;
+      isolation: isolate;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(rgba(0,0,0,.38), rgba(0,0,0,.55)),
+        url("./IMG_1764142433773.jpeg") center 28% / cover no-repeat;
+    }
+    .hero h1 { mix-blend-mode: screen; }
+    nav a, .email { text-shadow: 0 1px 4px rgba(0,0,0,.9); }
+    nav span { color: #eee; }
   </style>
   <link rel="stylesheet" href="./type.css">
 </head>
