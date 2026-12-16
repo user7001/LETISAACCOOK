@@ -16,20 +16,21 @@
     h1 img { display: block; width: 100%; height: auto; }
     #selected-work {
       --work-scale: .455;
-      width: min(860px, calc(100% - 40px));
+      width: min(1440px, 100%);
       padding-bottom: 4rem;
       font-size: calc(1.125rem * var(--work-scale));
     }
-    nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.5rem; }
-    nav a { display: grid; align-content: start; gap: .4rem; min-height: 44px; color: #fff; text-decoration: none; }
+    nav { display: grid; grid-template-columns: repeat(9, minmax(108px, 1fr)); gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity; padding: 8px 20px 20px; scroll-padding: 20px; }
+    nav a { display: grid; align-content: start; scroll-snap-align: start; overflow-wrap: normal; gap: .4rem; min-height: 44px; color: #fff; text-decoration: none; }
     nav a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
     nav a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-    nav strong { font-size: calc(clamp(1.3rem, 3vw, 2rem) * var(--work-scale)); line-height: 1.1; letter-spacing: -.04em; }
+    nav strong { font-size: calc(clamp(1.4rem, 2vw, 1.8rem) * var(--work-scale)); line-height: 1.1; letter-spacing: -.04em; }
     nav span { color: #ccc; }
     @media (max-width: 720px) {
-      nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+      nav { grid-template-columns: repeat(9, 125px); }
     }
   </style>
+  <link rel="stylesheet" href="./type.css">
 </head>
 <body>
   <main>
